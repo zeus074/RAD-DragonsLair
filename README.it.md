@@ -26,6 +26,16 @@ controllo del C64 e alla fine lo **resetta**: la partita è persa.
 
 Provato sull'hardware vero: gioco finito dall'inizio alla fine.
 
+## Novità della v1.1
+
+Con la v1.0 a volte il gioco si bloccava subito dopo un cambio di parte (schermo blu vuoto, bordo azzurro), anche se il RAD
+aveva letto bene il file. Il gioco v1.1 aspetta 1/4 s dopo ogni cambio e fa partire una sorveglianza (timer B del CIA 2, NMI):
+se il video non parte entro circa 1,3 s, ricarica quella parte da solo e va avanti. La causa fisica del blocco **non è stata
+trovata**: in simulazione la sorveglianza ha ripreso 375 blocchi casuali su 400 (v1.0: 4 su 60), quindi un blocco è ancora
+possibile. Su un C64 vero la v1.1 è stata giocata per intero una volta: 16 cambi su 16, nessun blocco.
+
+Cambia solo il PRG: chi ha la v1.0 deve sostituire solo `Dragon's Lair FMV v01 RAD.prg`. Il firmware è lo stesso.
+
 ## Installare e giocare
 
 1. Fai una copia della SD del RAD (firmware ufficiale v014).

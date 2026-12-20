@@ -26,6 +26,16 @@ the C64 and **resets it** at the end, so the game is lost.
 
 Tested on real hardware: the whole game played from start to finish.
 
+## What is new in v1.1
+
+With v1.0 the game sometimes froze right after a part change (empty blue screen, light blue border), although the RAD had
+read the file correctly. The v1.1 game waits 1/4 s after each change and starts a watchdog (CIA 2 timer B, NMI): if the video
+does not start within about 1.3 s, the game reloads that part by itself and carries on. The physical cause of the freeze was
+**not found**: in simulation the watchdog recovered 375 random crashes out of 400 (v1.0: 4 out of 60), so a freeze is still
+possible. On a real C64, v1.1 has been played through once: 16 part changes out of 16, no freeze.
+
+Only the PRG changed: coming from v1.0, just replace `Dragon's Lair FMV v01 RAD.prg`. The firmware is the same.
+
 ## Install and play
 
 1. Back up the RAD SD card (official v014 firmware).
@@ -60,7 +70,7 @@ waits for a key). The original PRG on RAD-DL works as on the stock firmware.
 
 The firmware builds the file name from the image picked in the RAD menu (it replaces `-NN-` and the 4 characters before
 the dot), reads it in checked 1 MB blocks with up to 3 retries and appends a line to `RAD/dl-log.txt`. The game routine
-(156 bytes at `$631C`) accepts an answer only after 32 identical reads, times out after about 30 s, and falls back to the
+(401 bytes at `$631C`) accepts an answer only after 32 identical reads, times out after about 30 s, and falls back to the
 original key wait in every error case.
 
 ## Repository
