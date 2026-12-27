@@ -36,6 +36,14 @@ possibile. Su un C64 vero la v1.1 è stata giocata per intero una volta: 16 camb
 
 Cambia solo il PRG: chi ha la v1.0 deve sostituire solo `Dragon's Lair FMV v01 RAD.prg`. Il firmware è lo stesso.
 
+## v1.1 Black: schermo nero durante il caricamento
+
+La [release v1.1-black](https://github.com/zeus074/RAD-DragonsLair/releases/tag/v1.1-black) è una variante del gioco v1.1: il
+VIC-II è spento mentre il RAD carica la parte successiva, quindi lo schermo resta nero per circa 2,5 s e la schermata
+*"REU content required"* non si vede. Se il file manca o il RAD non risponde, lo schermo si riaccende con le istruzioni.
+Il firmware è lo stesso: cambia solo `Dragon's Lair FMV v01 RAD Black.prg`. Per ora è stata provata in emulatore (VICE con
+RAD-DL simulato), non ancora su un C64 vero.
+
 ## Installare e giocare
 
 1. Fai una copia della SD del RAD (firmware ufficiale v014).

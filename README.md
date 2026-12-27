@@ -36,6 +36,14 @@ possible. On a real C64, v1.1 has been played through once: 16 part changes out 
 
 Only the PRG changed: coming from v1.0, just replace `Dragon's Lair FMV v01 RAD.prg`. The firmware is the same.
 
+## v1.1 Black: black screen while loading
+
+[Release v1.1-black](https://github.com/zeus074/RAD-DragonsLair/releases/tag/v1.1-black) is a variant of the v1.1 game: the
+VIC-II display is off while the RAD loads the next part, so the screen stays black for about 2.5 s instead of showing
+*"REU content required"*. If the file is missing or the RAD does not answer, the screen comes back on with the instructions.
+Same firmware: only `Dragon's Lair FMV v01 RAD Black.prg` changes. So far it has been tested in an emulator (VICE with a
+simulated RAD-DL), not yet on a real C64.
+
 ## Install and play
 
 1. Back up the RAD SD card (official v014 firmware).
